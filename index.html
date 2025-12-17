@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fragrance Pro - Bundling Calc</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; padding: 20px; background: #f0f2f5; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 350px; }
+        h2 { color: #1a202c; margin-top: 0; font-size: 1.2rem; }
+        label { font-size: 0.85rem; color: #4a5568; font-weight: bold; }
+        input { width: 100%; padding: 10px; margin: 8px 0 18px 0; border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; }
+        .results-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .result-box { padding: 12px; border-radius: 8px; text-align: center; }
+        .single { background: #ebf8ff; border: 1px solid #bee3f8; }
+        .bundle { background: #faf5ff; border: 1px solid #e9d8fd; }
+        .val { display: block; font-size: 1.1rem; font-weight: bold; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Pricing & Bundle Optimizer</h2>
+        
+        <label>Unit Buy Price (£)</label>
+        <input type="number" id="buy" value="10.50" step="0.10" oninput="calculate()">
+
+        <label>Single Sell Price (£)</label>
+        <input type="number" id="sellSingle" value="18.00" step="0.10" oninput="calculate()">
+
+        <label>Bundle Sell Price (2 Units - £)</label>
+        <input type="number" id="sellBundle" value="32.00" step="0.10" oninput="calculate()">
+
+        <label>Shipping & Packaging (£)</label>
+        <input type="number" id="ship" value="3.20" step="0.10" oninput="calculate()">
+
+        <div class="results-container">
+            <div class="result-box single">
+                <label>Single Profit</label>
+                <span id="resSingle" class="val">£0.00</span>
+            </div>
+            <div class="result-box bundle">
+                <label>Bundle Profit</label>
+                <span id="resBundle" class="val">£0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            const buy = parseFloat(document.getElementById('buy').value) || 0;
+            const ship = parseFloat(document.getElementById('ship').value) || 0;
+            const sPrice = parseFloat(document.getElementById('sellSingle').value) || 0;
+            const bPrice = parseFloat(document.getElementById('sellBundle').value) || 0;
+
+            // Single Calculation
+            const sFees = (sPrice * 0.128) + 0.30;
+            const sProfit = sPrice - buy - sFees - ship;
+
+            // Bundle Calculation (2 units, 1 shipping cost)
+            const bFees = (bPrice * 0.128) + 0.30;
+            const bProfit = bPrice - (buy * 2) - bFees - ship;
+
+            document.getElementById('resSingle').innerText = '£' + sProfit.toFixed(2);
+            document.getElementById('resBundle').innerText = '£' + bProfit.toFixed(2);
+            
+            document.getElementById('resSingle').style.color = sProfit > 0 ? '#2b6cb0' : '#c53030';
+            document.getElementById('resBundle').style.color = bProfit > 0 ? '#6b46c1' : '#c53030';
+        }
+        calculate();
+    </script>
+</body>
+</html>
